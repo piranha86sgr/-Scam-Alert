@@ -8,19 +8,14 @@ import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var inputText: EditText
-    private lateinit var resultText: TextView
-    private lateinit var checkButton: Button
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        inputText = findViewById(R.id.inputText)
-        resultText = findViewById(R.id.resultText)
-        checkButton = findViewById(R.id.checkButton)
+        val inputText: EditText = findViewById(R.id.inputText)
+        val resultText: TextView = findViewById(R.id.resultText)
+        val checkButton: Button = findViewById(R.id.checkButton)
 
-        // Se arriva da WhatsApp, mostra subito l'allarme
         val alertText = intent.getStringExtra("alert_text")
         val alertLabel = intent.getStringExtra("alert_label")
         if (alertText != null) {
